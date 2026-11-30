@@ -4,12 +4,17 @@ from harvest_app.views import (
     DriverListView, TrailerListView, VehicleListView,
     HarvestListView, HarvestArchiveList, index,
     FieldCreateView, CropCreateView, StorageCreateView,
-    DriverCreateView, TrailerCreateView, VehicleCreateView, HarvestCreateView, HarvestDetailView,
-    HarvestVehicleCreateView, HarvestArchiveCreateView, HarvestArchiveDetailView, FieldUpdateView, FieldDeleteView,
-    CropUpdateView, CropDeleteView, StorageUpdateView, StorageDeleteView, DriverDetailView, DriverUpdateView,
-    DriverDeleteView, TrailerUpdateView, TrailerDeleteView, VehicleUpdateView, VehicleDeleteView, HarvestUpdateView,
-    HarvestDeleteView, HarvestVehicleUpdateView, HarvestVehicleDeleteView, HarvestArchiveUpdateView,
-    HarvestArchiveDeleteView
+    DriverCreateView, TrailerCreateView, VehicleCreateView,
+    HarvestCreateView, HarvestDetailView,
+    HarvestVehicleCreateView, HarvestArchiveCreateView,
+    HarvestArchiveDetailView, FieldUpdateView,
+    FieldDeleteView, CropUpdateView, CropDeleteView,
+    StorageUpdateView, StorageDeleteView, DriverDetailView,
+    DriverUpdateView, DriverDeleteView, TrailerUpdateView,
+    TrailerDeleteView, VehicleUpdateView, VehicleDeleteView,
+    HarvestUpdateView, HarvestDeleteView,
+    HarvestVehicleUpdateView, HarvestVehicleDeleteView,
+    HarvestArchiveUpdateView, HarvestArchiveDeleteView
 )
 
 urlpatterns = [
