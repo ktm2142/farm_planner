@@ -1,7 +1,15 @@
 {% extends "base.html" %}
+{% load crispy_forms_filters %}
 
 {% block content %}
   <a href={% url "harvest_app:field-create" %}>Add field</a>
+  <div>
+    <form action="" method="get">
+      {{ search_form|crispy }}
+      <input type="text" name="search_query">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+  </div>
   <div>
     {% if field_list %}
       <ul>

@@ -6,6 +6,17 @@ from harvest_app.models import (
 )
 
 
+class SearchForm(forms.Form):
+    search_query = forms.CharField(
+        max_length=255,
+        required=False,
+        label="",
+        widget=forms.TextInput(
+            attrs={"placeholder": "Search"}
+        )
+    )
+
+
 class FieldForm(forms.ModelForm):
     class Meta:
         model = Field
@@ -90,7 +101,9 @@ class HarvestForm(forms.ModelForm):
                 "status",
                 "Completed harvest cannot be created."
             )
-        if start_date is not None and start_date < timezone.now():
+        if (not self.instance.pk
+                and start_date is not None
+                and start_date < timezone.now()):
             self.add_error(
                 "start_date",
                 "You cannot create harvest in passed dates."
@@ -143,11 +156,10 @@ class HarvestVehicleForm(forms.ModelForm):
 
         return cleaned_data
 
-
     def save(self, commit=True):
         instance = super().save(commit=False)
         instance.harvest = self.harvest
-        
+
         if commit:
             instance.save()
 

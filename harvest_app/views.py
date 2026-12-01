@@ -9,7 +9,7 @@ from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from harvest_app.forms import (
     FieldForm, CropForm, StorageForm,
     DriverForm, TrailerForm, VehicleForm,
-    HarvestForm, HarvestVehicleForm, HarvestArchiveForm
+    HarvestForm, HarvestVehicleForm, HarvestArchiveForm, SearchForm
 )
 from harvest_app.models import (
     Field, Crop, Storage,
@@ -31,6 +31,20 @@ def index(request):
 
 class FieldListView(LoginRequiredMixin, ListView):
     model = Field
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        self.search_form = SearchForm(self.request.GET)
+        if self.search_form.is_valid():
+            return queryset.filter(
+                name__icontains=self.search_form.cleaned_data["search_query"]
+            )
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["search_form"] = self.search_form
+        return context
 
 
 class FieldCreateView(LoginRequiredMixin, CreateView):
@@ -319,7 +333,7 @@ class HarvestArchiveDeleteView(LoginRequiredMixin, DeleteView):
     model = HarvestArchive
     context_object_name = "harvest_archive"
     template_name = "harvest_app/harvest_archive_confirm_delete.html"
-    success_url = "harvests/archive/"
+    success_url = "/harvests/archive/"
 
 
 class HarvestArchiveUpdateView(LoginRequiredMixin, UpdateView):
