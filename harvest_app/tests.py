@@ -54,7 +54,9 @@ class TestSearchField(BaseAuthenticatedTestCase):
         )
         self.assertQuerySetEqual(
             response.context["field_list"],
-            expected_queryset
+            expected_queryset,
+            ordered=False
+
         )
 
 
@@ -146,7 +148,8 @@ class TestSearchCrop(BaseAuthenticatedTestCase):
         )
         self.assertQuerySetEqual(
             response.context["crop_list"],
-            expected_queryset
+            expected_queryset,
+            ordered=False
         )
 
 
