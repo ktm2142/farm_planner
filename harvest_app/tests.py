@@ -128,6 +128,28 @@ class TestCropListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
+class TestSearchCrop(BaseAuthenticatedTestCase):
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(self.user)
+        Crop.objects.create(
+            name="Test Crop Name"
+        )
+
+    def test_search_field_response(self):
+        response = self.client.get(
+            reverse("harvest_app:crop-list"),
+            data={"search_query": "name"}
+        )
+        expected_queryset = Crop.objects.filter(
+            name__icontains="name"
+        )
+        self.assertQuerySetEqual(
+            response.context["crop_list"],
+            expected_queryset
+        )
+
+
 class TestCropForm(TestCase):
     def test_crop_create_form(self):
         form_data = {
