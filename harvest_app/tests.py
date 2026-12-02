@@ -609,6 +609,32 @@ class TestVehicleListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
+class TestSearchVehicle(BaseAuthenticatedTestCase):
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(self.user)
+        Vehicle.objects.create(
+            vehicle_type="truck",
+            model="Scania r450",
+            license_plate="57AP99",
+            load_capacity=16,
+        )
+
+    def test_search_field_response(self):
+        response = self.client.get(
+            reverse("harvest_app:vehicle-list"),
+            data={"search_query": "scania"}
+        )
+        expected_queryset = Vehicle.objects.filter(
+            model__icontains="scania"
+        )
+        self.assertQuerySetEqual(
+            response.context["vehicle_list"],
+            expected_queryset,
+            ordered=False
+        )
+
+
 class TestVehicleForm(TestCase):
     def test_vehicle_create_form_is_valid(self):
         form_data = {

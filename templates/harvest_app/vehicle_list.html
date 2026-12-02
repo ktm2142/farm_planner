@@ -1,7 +1,15 @@
 {% extends "base.html" %}
+{% load crispy_forms_filters %}
 
 {% block content %}
   <a href={% url "harvest_app:vehicle-create" %}>Add vehicle</a>
+  <div>
+    <form action="" method="get">
+      {{ search_form|crispy }}
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+  </div>
+  
   <div>
     {% if vehicle_list %}
       <ul>

@@ -194,6 +194,7 @@ class TrailerListView(LoginRequiredMixin, ListView):
         context["search_form"] = self.search_form
         return context
 
+
 class TrailerCreateView(LoginRequiredMixin, CreateView):
     model = Trailer
     form_class = TrailerForm
@@ -213,6 +214,24 @@ class TrailerDeleteView(LoginRequiredMixin, DeleteView):
 
 class VehicleListView(LoginRequiredMixin, ListView):
     model = Vehicle
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        self.search_form = SearchForm(self.request.GET)
+        if self.search_form.is_valid():
+            return queryset.filter(
+                Q(vehicle_type__icontains=self.search_form.cleaned_data["search_query"])
+                |
+                Q(model__icontains=self.search_form.cleaned_data["search_query"])
+                |
+                Q(license_plate__icontains=self.search_form.cleaned_data["search_query"])
+            )
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["search_form"] = self.search_form
+        return context
 
 
 class VehicleCreateView(LoginRequiredMixin, CreateView):
