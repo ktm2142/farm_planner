@@ -35,6 +35,29 @@ class TestFieldListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
+class TestSearchField(BaseAuthenticatedTestCase):
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(self.user)
+        Field.objects.create(
+            name="Test Field Name",
+            area=1234.56
+        )
+
+    def test_search_field_response(self):
+        response = self.client.get(
+            reverse("harvest_app:field-list"),
+            data={"search_query": "ield"}
+        )
+        expected_queryset = Field.objects.filter(
+            name__icontains="ield"
+        )
+        self.assertQuerySetEqual(
+            response.context["field_list"],
+            expected_queryset
+        )
+
+
 class TestFieldCreateForm(TestCase):
     def test_field_create_form_is_valid(self):
         form_data = {
