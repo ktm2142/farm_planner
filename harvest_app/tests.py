@@ -325,14 +325,14 @@ class TestSearchDriver(BaseAuthenticatedTestCase):
 
     def test_search_field_response(self):
         response = self.client.get(
-            reverse("harvest_app:storage-list"),
-            data={"search_query": "name"}
+            reverse("harvest_app:driver-list"),
+            data={"search_query": "last"}
         )
-        expected_queryset = Storage.objects.filter(
-            name__icontains="name"
+        expected_queryset = Driver.objects.filter(
+            last_name__icontains="last"
         )
         self.assertQuerySetEqual(
-            response.context["storage_list"],
+            response.context["driver_list"],
             expected_queryset,
             ordered=False
         )
@@ -470,6 +470,32 @@ class TestTrailerListView(BaseAuthenticatedTestCase):
             reverse("harvest_app:trailer-list")
         )
         self.assertEqual(response.status_code, 200)
+
+
+class TestSearchTrailer(BaseAuthenticatedTestCase):
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(self.user)
+        Trailer.objects.create(
+            trailer_type="grain_semi_trailer",
+            license_plate="12RF54",
+            capacity=20,
+
+        )
+
+    def test_search_field_response(self):
+        response = self.client.get(
+            reverse("harvest_app:storage-list"),
+            data={"search_query": "name"}
+        )
+        expected_queryset = Storage.objects.filter(
+            name__icontains="name"
+        )
+        self.assertQuerySetEqual(
+            response.context["storage_list"],
+            expected_queryset,
+            ordered=False
+        )
 
 
 class TestTrailerForm(TestCase):

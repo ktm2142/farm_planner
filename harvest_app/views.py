@@ -178,6 +178,21 @@ class DriverDeleteView(LoginRequiredMixin, DeleteView):
 class TrailerListView(LoginRequiredMixin, ListView):
     model = Trailer
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        self.search_form = SearchForm(self.request.GET)
+        if self.search_form.is_valid():
+            return queryset.filter(
+                Q(license_plate__icontains=self.search_form.cleaned_data["search_query"])
+                |
+                Q(trailer_type__icontains=self.search_form.cleaned_data["search_query"])
+            )
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["search_form"] = self.search_form
+        return context
 
 class TrailerCreateView(LoginRequiredMixin, CreateView):
     model = Trailer
