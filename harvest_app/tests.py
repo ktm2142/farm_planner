@@ -209,6 +209,30 @@ class TestStorageListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
+class TestSearchStorage(BaseAuthenticatedTestCase):
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(self.user)
+        Storage.objects.create(
+            name="Test Storage Name",
+            capacity=2000
+        )
+
+    def test_search_field_response(self):
+        response = self.client.get(
+            reverse("harvest_app:storage-list"),
+            data={"search_query": "name"}
+        )
+        expected_queryset = Storage.objects.filter(
+            name__icontains="name"
+        )
+        self.assertQuerySetEqual(
+            response.context["storage_list"],
+            expected_queryset,
+            ordered=False
+        )
+
+
 class TestStorageForm(TestCase):
     def test_storage_create_form_is_valid(self):
         form_data = {

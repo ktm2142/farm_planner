@@ -102,6 +102,20 @@ class CropDeleteView(LoginRequiredMixin, DeleteView):
 class StorageListView(LoginRequiredMixin, ListView):
     model = Storage
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        self.search_form = SearchForm(self.request.GET)
+        if self.search_form.is_valid():
+            return queryset.filter(
+                name__icontains=self.search_form.cleaned_data["search_query"]
+            )
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["search_form"] = self.search_form
+        return context
+
 
 class StorageCreateView(LoginRequiredMixin, CreateView):
     model = Storage
