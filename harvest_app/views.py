@@ -1,5 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import transaction
+from django.db.models import Q
 from django.http.response import HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse
@@ -136,6 +137,22 @@ class StorageDeleteView(LoginRequiredMixin, DeleteView):
 
 class DriverListView(LoginRequiredMixin, ListView):
     model = Driver
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        self.search_form = SearchForm(self.request.GET)
+        if self.search_form.is_valid():
+            return queryset.filter(
+                Q(first_name__icontains=self.search_form.cleaned_data["search_query"])
+                |
+                Q(last_name__icontains=self.search_form.cleaned_data["search_query"])
+            )
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["search_form"] = self.search_form
+        return context
 
 
 class DriverCreateView(LoginRequiredMixin, CreateView):

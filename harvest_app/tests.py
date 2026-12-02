@@ -311,6 +311,33 @@ class TestDriverListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
+class TestSearchDriver(BaseAuthenticatedTestCase):
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(self.user)
+        Driver.objects.create(
+            first_name="Test Driver Name",
+            last_name="Test Driver Last Name",
+            phone_number=+1234567890,
+            professional_experience=2,
+            hire_date="2026-01-18"
+        )
+
+    def test_search_field_response(self):
+        response = self.client.get(
+            reverse("harvest_app:storage-list"),
+            data={"search_query": "name"}
+        )
+        expected_queryset = Storage.objects.filter(
+            name__icontains="name"
+        )
+        self.assertQuerySetEqual(
+            response.context["storage_list"],
+            expected_queryset,
+            ordered=False
+        )
+
+
 class TestDriverForm(TestCase):
     def test_driver_create_form_is_valid(self):
         form_data = {
