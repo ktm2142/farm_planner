@@ -1,8 +1,16 @@
 {% extends "base.html" %}
+{% load crispy_forms_filters %}
 
 {% block content %}
   <div>
-  <h1>Harvests archive</h1>
+    <h1>Harvests archive</h1>
+    <div>
+      <form action="" method="get">
+        {{ search_form|crispy }}
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </div>
+
     {% if harvest_archive_list %}
       <ul>
         {% for harvest_archive in harvest_archive_list %}

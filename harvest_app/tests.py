@@ -1105,6 +1105,53 @@ class TestHarvestArchiveListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
+class TestHarvestArchiveSearch(BaseAuthenticatedTestCase):
+    def setUp(self):
+        super().setUp()
+        self.harvest_archive = HarvestArchive.objects.create(
+            start_date="2027-07-08 08:00:00",
+            field_name="Test field 99",
+            crop_name="Beats",
+            storage_name="Storage",
+            vehicles_info=[
+                {
+                    "vehicle_type": "tractor",
+                    "vehicle_model": "t-150",
+                    "vehicle_license_plate": "BG732NM",
+                    "driver_first_name": "John",
+                    "driver_last_name": "Doe",
+                    "driver_phone_number": +123456743543
+                },
+                {
+                    "vehicle_type": "truck",
+                    "vehicle_model": "Scania",
+                    "vehicle_license_plate": "S4353G",
+                    "driver_first_name": "Grzegorz",
+                    "driver_last_name": "Brzęczyszczykiewicz",
+                    "driver_phone_number": +555275634434
+                }
+            ],
+            end_date="2027-07-15 15:12:00",
+            tons_harvested=15000
+        )
+        self.client.force_login(self.user)
+
+    def test_harvest_archive_search(self):
+        response = self.client.get(
+            reverse("harvest_app:harvest-archive-list"),
+            data={"search_query": "ield"}
+        )
+        expected_queryset = HarvestArchive.objects.filter(
+            field_name__icontains="ield"
+        )
+        self.assertQuerySetEqual(
+            response.context["harvest_archive_list"],
+            expected_queryset,
+            ordered=False
+
+        )
+
+
 class TestHarvestArchiveForm(TestCase):
     def test_harvest_archive_form_is_valid(self):
         form = HarvestArchiveForm(data={"tons_harvested": 5000})
