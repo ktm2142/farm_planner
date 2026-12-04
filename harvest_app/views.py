@@ -32,6 +32,7 @@ def index(request):
 
 class FieldListView(LoginRequiredMixin, ListView):
     model = Field
+    paginate_by = 5
 
     def get_queryset(self):
         queryset = super().get_queryset()
