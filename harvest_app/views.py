@@ -68,6 +68,7 @@ class FieldDeleteView(LoginRequiredMixin, DeleteView):
 
 class CropListView(LoginRequiredMixin, ListView):
     model = Crop
+    paginate_by = 5
 
     def get_queryset(self):
         queryset = super().get_queryset()
@@ -103,6 +104,7 @@ class CropDeleteView(LoginRequiredMixin, DeleteView):
 
 class StorageListView(LoginRequiredMixin, ListView):
     model = Storage
+    paginate_by = 5
 
     def get_queryset(self):
         queryset = super().get_queryset()
@@ -179,6 +181,7 @@ class DriverDeleteView(LoginRequiredMixin, DeleteView):
 
 class TrailerListView(LoginRequiredMixin, ListView):
     model = Trailer
+    paginate_by = 5
 
     def get_queryset(self):
         queryset = super().get_queryset()
@@ -216,6 +219,7 @@ class TrailerDeleteView(LoginRequiredMixin, DeleteView):
 
 class VehicleListView(LoginRequiredMixin, ListView):
     model = Vehicle
+    paginate_by = 5
 
     def get_queryset(self):
         queryset = super().get_queryset()
@@ -254,6 +258,8 @@ class VehicleDeleteView(LoginRequiredMixin, DeleteView):
 
 
 class HarvestListView(LoginRequiredMixin, ListView):
+    paginate_by = 5
+
     def get_queryset(self):
         return Harvest.objects.select_related(
             "crop", "field", "storage"
@@ -350,6 +356,7 @@ class HarvestArchiveList(LoginRequiredMixin, ListView):
     model = HarvestArchive
     context_object_name = "harvest_archive_list"
     template_name = "harvest_app/harvest_archive_list.html"
+    paginate_by = 5
 
     def get_queryset(self):
         queryset = super().get_queryset()
