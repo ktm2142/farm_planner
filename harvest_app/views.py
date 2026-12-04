@@ -138,6 +138,7 @@ class StorageDeleteView(LoginRequiredMixin, DeleteView):
 
 class DriverListView(LoginRequiredMixin, ListView):
     model = Driver
+    paginate_by = 5
 
     def get_queryset(self):
         queryset = super().get_queryset()
