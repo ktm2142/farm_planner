@@ -29,7 +29,7 @@
         </li>
         {% if page_obj.has_previous %}
           <li>
-            <a href="?{{ page_obj.previous_page_number }}" class="btn btn-primary">Previous</a>
+            <a href="?{% query_transform request page=page_obj.previous_page_number %}" class="btn btn-primary">Previous</a>
           </li>
         {% endif %}
         {% if page_obj.has_next %}
