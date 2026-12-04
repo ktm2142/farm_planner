@@ -258,12 +258,26 @@ class VehicleDeleteView(LoginRequiredMixin, DeleteView):
 
 
 class HarvestListView(LoginRequiredMixin, ListView):
+    model = Harvest
     paginate_by = 5
 
     def get_queryset(self):
-        return Harvest.objects.select_related(
-            "crop", "field", "storage"
-        )
+        queryset = super().get_queryset()
+        self.search_form = SearchForm(self.request.GET)
+        if self.search_form.is_valid():
+            return queryset.filter(
+                Q(field__name__icontains=self.search_form.cleaned_data["search_query"])
+                |
+                Q(crop__name__icontains=self.search_form.cleaned_data["search_query"])
+                |
+                Q(storage__name__icontains=self.search_form.cleaned_data["search_query"])
+            ).select_related("crop", "field", "storage")
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["search_form"] = self.search_form
+        return context
 
 
 class HarvestCreateView(LoginRequiredMixin, CreateView):

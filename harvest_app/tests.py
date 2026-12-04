@@ -756,28 +756,33 @@ class TestHarvestListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
-class TestHarvestDetailsView(BaseAuthenticatedTestCase):
+class TestHarvestSearchView(BaseAuthenticatedTestCase):
     def setUp(self):
         super().setUp()
-        self.field = Field.objects.create(name="Test Field", area=100)
-        self.crop = Crop.objects.create(name="Wheat")
-        self.storage = Storage.objects.create(name="Main Storage", capacity=10000)
-        self.harvest = Harvest.objects.create(
-            start_date=timezone.now(),
-            field=self.field,
-            crop=self.crop,
-            storage=self.storage,
+        self.field = Field.objects.create(
+            name="Test Field Name",
+            area=123.45
+        )
+        self.crop = Crop.objects.create(name="Test Crop Name")
+        self.storage = Storage.objects.create(
+            name="Test Storage Name",
+            capacity=4000
         )
 
-    def test_harvest_details_response(self):
-        self.client.force_login(self.user)
+    def test_harvest_archive_search(self):
         response = self.client.get(
-            reverse(
-                "harvest_app:harvest-detail",
-                kwargs={"pk": self.harvest.pk}
-            )
+            reverse("harvest_app:harvest-list"),
+            data={"search_query": "name"}
         )
-        self.assertEqual(response.status_code, 200)
+        expected_queryset = Harvest.objects.filter(
+            field__name__icontains="name"
+        )
+        self.assertQuerySetEqual(
+            response.context["harvest_list"],
+            expected_queryset,
+            ordered=False
+
+        )
 
 
 class TestHarvestForm(TestCase):
@@ -814,6 +819,30 @@ class TestHarvestForm(TestCase):
         form = HarvestForm(data=form_data)
         self.assertFalse(form.is_valid(), form.errors)
         self.assertIn("start_date", form.errors)
+
+
+class TestHarvestDetailsView(BaseAuthenticatedTestCase):
+    def setUp(self):
+        super().setUp()
+        self.field = Field.objects.create(name="Test Field", area=100)
+        self.crop = Crop.objects.create(name="Wheat")
+        self.storage = Storage.objects.create(name="Main Storage", capacity=10000)
+        self.harvest = Harvest.objects.create(
+            start_date=timezone.now(),
+            field=self.field,
+            crop=self.crop,
+            storage=self.storage,
+        )
+
+    def test_harvest_details_response(self):
+        self.client.force_login(self.user)
+        response = self.client.get(
+            reverse(
+                "harvest_app:harvest-detail",
+                kwargs={"pk": self.harvest.pk}
+            )
+        )
+        self.assertEqual(response.status_code, 200)
 
 
 class TestHarvestUpdateView(BaseAuthenticatedTestCase):
