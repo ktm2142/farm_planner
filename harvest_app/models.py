@@ -110,7 +110,9 @@ class Vehicle(models.Model):
         choices=VEHICLE_TYPE_CHOICES
     )
     model = models.CharField(max_length=255)
-    load_capacity = models.IntegerField(
+    load_capacity = models.DecimalField(
+        max_digits=4,
+        decimal_places=2,
         blank=True,
         null=True,
         validators=[
