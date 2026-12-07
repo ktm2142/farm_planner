@@ -2,26 +2,43 @@
 {% load crispy_forms_filters %}
 
 {% block content %}
-  <div>
-    <h1>Harvests archive</h1>
-    <div>
-      <form action="" method="get">
-        {{ search_form|crispy }}
-        <button type="submit" class="btn btn-primary">Search</button>
-      </form>
-    </div>
-
-    {% if harvest_archive_list %}
-      <ul>
-        {% for harvest_archive in harvest_archive_list %}
-          <li>Start date: {{ harvest_archive.start_date.date }}</li>
-          <li>End date: {{ harvest_archive.end_date.date }}</li>
-          <a href="{% url "harvest_app:harvest-archive-detail" harvest_archive.pk %}">Details</a>
-
-          <hr>
-        {% endfor %}
-
-      </ul>
-    {% endif %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Harvests archive</h2>
   </div>
+
+  <form action="" method="get" class="row g-2 align-items-end mb-4">
+    <div class="col-auto flex-grow-1" style="max-width: 360px;">
+      {{ search_form|crispy }}
+    </div>
+    <div class="col-auto mb-3">
+      <button type="submit" class="btn btn-outline-primary">Search</button>
+    </div>
+  </form>
+
+  {% if harvest_archive_list %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Start date</th>
+            <th>End date</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for harvest_archive in harvest_archive_list %}
+            <tr>
+              <td class="fw-medium">{{ harvest_archive.start_date.date }}</td>
+              <td>{{ harvest_archive.end_date.date }}</td>
+              <td class="text-end">
+                <a href="{% url 'harvest_app:harvest-archive-detail' harvest_archive.pk %}" class="btn btn-sm btn-outline-primary">Details</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-muted">No archived harvests found.</p>
+  {% endif %}
 {% endblock %}
