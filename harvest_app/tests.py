@@ -35,7 +35,7 @@ class TestFieldListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
-class TestSearchField(BaseAuthenticatedTestCase):
+class TestSearchFieldView(BaseAuthenticatedTestCase):
     def setUp(self):
         super().setUp()
         self.client.force_login(self.user)
@@ -130,7 +130,7 @@ class TestCropListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
-class TestSearchCrop(BaseAuthenticatedTestCase):
+class TestSearchCropView(BaseAuthenticatedTestCase):
     def setUp(self):
         super().setUp()
         self.client.force_login(self.user)
@@ -209,7 +209,7 @@ class TestStorageListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
-class TestSearchStorage(BaseAuthenticatedTestCase):
+class TestSearchStorageView(BaseAuthenticatedTestCase):
     def setUp(self):
         super().setUp()
         self.client.force_login(self.user)
@@ -311,7 +311,7 @@ class TestDriverListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
-class TestSearchDriver(BaseAuthenticatedTestCase):
+class TestSearchDriverView(BaseAuthenticatedTestCase):
     def setUp(self):
         super().setUp()
         self.client.force_login(self.user)
@@ -472,7 +472,7 @@ class TestTrailerListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
-class TestSearchTrailer(BaseAuthenticatedTestCase):
+class TestSearchTrailerView(BaseAuthenticatedTestCase):
     def setUp(self):
         super().setUp()
         self.client.force_login(self.user)
@@ -609,7 +609,7 @@ class TestVehicleListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
-class TestSearchVehicle(BaseAuthenticatedTestCase):
+class TestSearchVehicleView(BaseAuthenticatedTestCase):
     def setUp(self):
         super().setUp()
         self.client.force_login(self.user)
@@ -1134,7 +1134,7 @@ class TestHarvestArchiveListView(BaseAuthenticatedTestCase):
         self.assertEqual(response.status_code, 200)
 
 
-class TestHarvestArchiveSearch(BaseAuthenticatedTestCase):
+class TestHarvestArchiveSearchView(BaseAuthenticatedTestCase):
     def setUp(self):
         super().setUp()
         self.harvest_archive = HarvestArchive.objects.create(
