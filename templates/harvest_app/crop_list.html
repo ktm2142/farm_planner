@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% load query_transform %}
 {% load crispy_forms_filters %}
 
 {% block content %}
@@ -20,24 +19,6 @@
           <a href="{% url "harvest_app:crop-delete" crop.pk %}">Delete</a>
           <hr>
         {% endfor %}
-
-      </ul>
-    {% endif %}
-    {% if is_paginated %}
-      <ul>
-        <li>
-          {{ page_obj.number }} of {{ paginator.num_pages }}
-        </li>
-        {% if page_obj.has_previous %}
-          <li>
-            <a href="?{% query_transform request page=page_obj.previous_page_number %}" class="btn btn-primary">Previous</a>
-          </li>
-        {% endif %}
-        {% if page_obj.has_next %}
-          <li>
-            <a href="?{% query_transform request page=page_obj.next_page_number %}" class="btn btn-primary">Next</a>
-          </li>
-        {% endif %}
 
       </ul>
     {% endif %}
