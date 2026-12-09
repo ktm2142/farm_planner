@@ -42,11 +42,15 @@
         <tbody>
         {% for assignment in harvest.assignments.all %}
           <tr>
-            <td class="fw-medium">{{ assignment.vehicle.get_vehicle_type_display }}</td>
+            <td class="fw-medium">
+              {{ assignment.vehicle.get_vehicle_type_display }}
+              ({{ assignment.vehicle.license_plate }})
+            </td>
             <td>{{ assignment.driver.first_name|slice:":1" }}. {{ assignment.driver.last_name }}</td>
             <td>
               {% if assignment.trailer %}
                 {{ assignment.trailer.get_trailer_type_display }}
+                ({{ assignment.trailer.license_plate }})
               {% else %}
                 <span class="text-muted">—</span>
               {% endif %}
