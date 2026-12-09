@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import transaction
 from django.db.models import Q
@@ -255,6 +256,14 @@ class VehicleUpdateView(LoginRequiredMixin, UpdateView):
 class VehicleDeleteView(LoginRequiredMixin, DeleteView):
     model = Vehicle
     success_url = "/vehicles"
+
+    def form_valid(self, form):
+        self.object = self.get_object()
+        if self.object.harvest_vehicles.exists():
+            messages.error(self.request, "Vehicle is in harvest. "
+                                         "Delete it from harvest first.")
+            return redirect(self.request.path)
+        return super().form_valid(form)
 
 
 class HarvestListView(LoginRequiredMixin, ListView):

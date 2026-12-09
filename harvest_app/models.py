@@ -185,7 +185,8 @@ class HarvestVehicle(models.Model):
     )
     vehicle = models.ForeignKey(
         Vehicle,
-        on_delete=models.PROTECT
+        on_delete=models.PROTECT,
+        related_name="harvest_vehicles"
     )
     driver = models.ForeignKey(
         Driver,
