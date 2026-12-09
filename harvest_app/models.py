@@ -225,3 +225,7 @@ class HarvestArchive(models.Model):
     def __str__(self):
         return (f"Harvest from {self.start_date} to "
                 f"{self.end_date} on {self.field_name}")
+
+    def get_absolute_url(self):
+        return reverse("harvest_app:harvest-archive-detail",
+                       kwargs={"pk": self.pk})

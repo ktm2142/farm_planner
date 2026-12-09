@@ -4,7 +4,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.http.response import HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404, redirect
-from django.urls import reverse
+from django.urls import reverse, reverse_lazy
 from django.views.generic import ListView
 from django.views.generic.detail import DetailView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
@@ -53,18 +53,18 @@ class FieldListView(LoginRequiredMixin, ListView):
 class FieldCreateView(LoginRequiredMixin, CreateView):
     model = Field
     form_class = FieldForm
-    success_url = "/fields"
+    success_url = reverse_lazy("harvest_app:field-list")
 
 
 class FieldUpdateView(LoginRequiredMixin, UpdateView):
     model = Field
     fields = "__all__"
-    success_url = "/fields"
+    success_url = reverse_lazy("harvest_app:field-list")
 
 
 class FieldDeleteView(LoginRequiredMixin, DeleteView):
     model = Field
-    success_url = "/fields"
+    success_url = reverse_lazy("harvest_app:field-list")
 
 
 class CropListView(LoginRequiredMixin, ListView):
@@ -89,18 +89,18 @@ class CropListView(LoginRequiredMixin, ListView):
 class CropCreateView(LoginRequiredMixin, CreateView):
     model = Crop
     form_class = CropForm
-    success_url = "/crops"
+    success_url = reverse_lazy("harvest_app:crop-list")
 
 
 class CropUpdateView(LoginRequiredMixin, UpdateView):
     model = Crop
     fields = "__all__"
-    success_url = "/crops"
+    success_url = reverse_lazy("harvest_app:crop-list")
 
 
 class CropDeleteView(LoginRequiredMixin, DeleteView):
     model = Crop
-    success_url = "/crops"
+    success_url = reverse_lazy("harvest_app:crop-list")
 
 
 class StorageListView(LoginRequiredMixin, ListView):
@@ -125,18 +125,18 @@ class StorageListView(LoginRequiredMixin, ListView):
 class StorageCreateView(LoginRequiredMixin, CreateView):
     model = Storage
     form_class = StorageForm
-    success_url = "/storages"
+    success_url = reverse_lazy("harvest_app:storage-list")
 
 
 class StorageUpdateView(LoginRequiredMixin, UpdateView):
     model = Storage
     fields = "__all__"
-    success_url = "/storages"
+    success_url = reverse_lazy("harvest_app:storage-list")
 
 
 class StorageDeleteView(LoginRequiredMixin, DeleteView):
     model = Storage
-    success_url = "/storages"
+    success_url = reverse_lazy("harvest_app:storage-list")
 
 
 class DriverListView(LoginRequiredMixin, ListView):
@@ -163,7 +163,7 @@ class DriverListView(LoginRequiredMixin, ListView):
 class DriverCreateView(LoginRequiredMixin, CreateView):
     model = Driver
     form_class = DriverForm
-    success_url = "/drivers"
+    success_url = reverse_lazy("harvest_app:driver-list")
 
 
 class DriverDetailView(LoginRequiredMixin, DetailView):
@@ -177,7 +177,7 @@ class DriverUpdateView(LoginRequiredMixin, UpdateView):
 
 class DriverDeleteView(LoginRequiredMixin, DeleteView):
     model = Driver
-    success_url = "/drivers"
+    success_url = reverse_lazy("harvest_app:driver-list")
 
 
 class TrailerListView(LoginRequiredMixin, ListView):
@@ -204,18 +204,18 @@ class TrailerListView(LoginRequiredMixin, ListView):
 class TrailerCreateView(LoginRequiredMixin, CreateView):
     model = Trailer
     form_class = TrailerForm
-    success_url = "/trailers"
+    success_url = reverse_lazy("harvest_app:trailer-list")
 
 
 class TrailerUpdateView(LoginRequiredMixin, UpdateView):
     model = Trailer
     fields = "__all__"
-    success_url = "/trailers"
+    success_url = reverse_lazy("harvest_app:trailer-list")
 
 
 class TrailerDeleteView(LoginRequiredMixin, DeleteView):
     model = Trailer
-    success_url = "/trailers"
+    success_url = reverse_lazy("harvest_app:trailer-list")
 
 
 class VehicleListView(LoginRequiredMixin, ListView):
@@ -244,18 +244,18 @@ class VehicleListView(LoginRequiredMixin, ListView):
 class VehicleCreateView(LoginRequiredMixin, CreateView):
     model = Vehicle
     form_class = VehicleForm
-    success_url = "/vehicles"
+    success_url = reverse_lazy("harvest_app:vehicle-list")
 
 
 class VehicleUpdateView(LoginRequiredMixin, UpdateView):
     model = Vehicle
     form_class = VehicleForm
-    success_url = "/vehicles"
+    success_url = reverse_lazy("harvest_app:vehicle-list")
 
 
 class VehicleDeleteView(LoginRequiredMixin, DeleteView):
     model = Vehicle
-    success_url = "/vehicles"
+    success_url = reverse_lazy("harvest_app:vehicle-list")
 
     def form_valid(self, form):
         self.object = self.get_object()
@@ -312,7 +312,7 @@ class HarvestUpdateView(LoginRequiredMixin, UpdateView):
 
 class HarvestDeleteView(LoginRequiredMixin, DeleteView):
     model = Harvest
-    success_url = "/harvests"
+    success_url = reverse_lazy("harvest_app:harvest-list")
 
 
 class HarvestVehicleCreateView(LoginRequiredMixin, CreateView):
@@ -403,7 +403,7 @@ class HarvestArchiveList(LoginRequiredMixin, ListView):
 class HarvestArchiveCreateView(LoginRequiredMixin, CreateView):
     form_class = HarvestArchiveForm
     template_name = "harvest_app/harvest_archive_form.html"
-    success_url = "/harvests/archive"
+    success_url = reverse_lazy("harvest_app:harvest-archive-list")
 
     def dispatch(self, request, *args, **kwargs):
         self.harvest = get_object_or_404(
@@ -462,7 +462,7 @@ class HarvestArchiveDeleteView(LoginRequiredMixin, DeleteView):
     model = HarvestArchive
     context_object_name = "harvest_archive"
     template_name = "harvest_app/harvest_archive_confirm_delete.html"
-    success_url = "/harvests/archive/"
+    success_url = reverse_lazy("harvest_app:harvest-archive-list")
 
 
 class HarvestArchiveUpdateView(LoginRequiredMixin, UpdateView):
@@ -470,12 +470,6 @@ class HarvestArchiveUpdateView(LoginRequiredMixin, UpdateView):
     context_object_name = "harvest_archive"
     fields = ["tons_harvested"]
     template_name = "harvest_app/harvest_archive_update_form.html"
-
-    def get_success_url(self):
-        return reverse(
-            "harvest_app:harvest-archive-detail",
-            kwargs={"pk": self.object.pk}
-        )
 
 
 class HarvestArchiveDetailView(LoginRequiredMixin, DetailView):
