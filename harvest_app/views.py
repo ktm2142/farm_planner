@@ -148,9 +148,13 @@ class DriverListView(LoginRequiredMixin, ListView):
         self.search_form = SearchForm(self.request.GET)
         if self.search_form.is_valid():
             return queryset.filter(
-                Q(first_name__icontains=self.search_form.cleaned_data["search_query"])
+                Q(first_name__icontains=self.search_form.cleaned_data[
+                    "search_query"
+                ])
                 |
-                Q(last_name__icontains=self.search_form.cleaned_data["search_query"])
+                Q(last_name__icontains=self.search_form.cleaned_data[
+                    "search_query"
+                ])
             )
         return queryset
 
@@ -189,9 +193,13 @@ class TrailerListView(LoginRequiredMixin, ListView):
         self.search_form = SearchForm(self.request.GET)
         if self.search_form.is_valid():
             return queryset.filter(
-                Q(license_plate__icontains=self.search_form.cleaned_data["search_query"])
+                Q(license_plate__icontains=self.search_form.cleaned_data[
+                    "search_query"
+                ])
                 |
-                Q(trailer_type__icontains=self.search_form.cleaned_data["search_query"])
+                Q(trailer_type__icontains=self.search_form.cleaned_data[
+                    "search_query"
+                ])
             )
         return queryset
 
@@ -227,11 +235,20 @@ class VehicleListView(LoginRequiredMixin, ListView):
         self.search_form = SearchForm(self.request.GET)
         if self.search_form.is_valid():
             return queryset.filter(
-                Q(vehicle_type__icontains=self.search_form.cleaned_data["search_query"])
+                Q(vehicle_type__icontains=self.search_form.cleaned_data[
+                    "search_query"
+
+                ])
                 |
-                Q(model__icontains=self.search_form.cleaned_data["search_query"])
+                Q(model__icontains=self.search_form.cleaned_data[
+                    "search_query"
+
+                ])
                 |
-                Q(license_plate__icontains=self.search_form.cleaned_data["search_query"])
+                Q(license_plate__icontains=self.search_form.cleaned_data[
+                    "search_query"
+
+                ])
             )
         return queryset
 
@@ -275,11 +292,17 @@ class HarvestListView(LoginRequiredMixin, ListView):
         self.search_form = SearchForm(self.request.GET)
         if self.search_form.is_valid():
             return queryset.filter(
-                Q(field__name__icontains=self.search_form.cleaned_data["search_query"])
+                Q(field__name__icontains=self.search_form.cleaned_data[
+                    "search_query"
+                ])
                 |
-                Q(crop__name__icontains=self.search_form.cleaned_data["search_query"])
+                Q(crop__name__icontains=self.search_form.cleaned_data[
+                    "search_query"
+                ])
                 |
-                Q(storage__name__icontains=self.search_form.cleaned_data["search_query"])
+                Q(storage__name__icontains=self.search_form.cleaned_data[
+                    "search_query"
+                ])
             ).select_related("crop", "field", "storage")
         return queryset
 
@@ -386,11 +409,17 @@ class HarvestArchiveList(LoginRequiredMixin, ListView):
         self.search_form = SearchForm(self.request.GET)
         if self.search_form.is_valid():
             return queryset.filter(
-                Q(field_name__icontains=self.search_form.cleaned_data["search_query"])
+                Q(field_name__icontains=self.search_form.cleaned_data[
+                    "search_query"
+                ])
                 |
-                Q(crop_name__icontains=self.search_form.cleaned_data["search_query"])
+                Q(crop_name__icontains=self.search_form.cleaned_data[
+                    "search_query"
+                ])
                 |
-                Q(storage_name__icontains=self.search_form.cleaned_data["search_query"])
+                Q(storage_name__icontains=self.search_form.cleaned_data[
+                    "search_query"
+                ])
             )
         return queryset
 
@@ -442,7 +471,8 @@ class HarvestArchiveCreateView(LoginRequiredMixin, CreateView):
             }
 
             if trailer:
-                vehicle_data["trailer_type"] = trailer.get_trailer_type_display()
+                vehicle_data[
+                    "trailer_type"] = trailer.get_trailer_type_display()
                 vehicle_data["trailer_license_plate"] = trailer.license_plate
 
             vehicles_list.append(vehicle_data)

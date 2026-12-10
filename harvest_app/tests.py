@@ -826,7 +826,10 @@ class TestHarvestDetailsView(BaseAuthenticatedTestCase):
         super().setUp()
         self.field = Field.objects.create(name="Test Field", area=100)
         self.crop = Crop.objects.create(name="Wheat")
-        self.storage = Storage.objects.create(name="Main Storage", capacity=10000)
+        self.storage = Storage.objects.create(
+            name="Main Storage",
+            capacity=10000
+        )
         self.harvest = Harvest.objects.create(
             start_date=timezone.now(),
             field=self.field,
@@ -850,7 +853,10 @@ class TestHarvestUpdateView(BaseAuthenticatedTestCase):
         super().setUp()
         self.field = Field.objects.create(name="Test Field", area=100)
         self.crop = Crop.objects.create(name="Wheat")
-        self.storage = Storage.objects.create(name="Main Storage", capacity=10000)
+        self.storage = Storage.objects.create(
+            name="Main Storage",
+            capacity=10000
+        )
         self.harvest = Harvest.objects.create(
             start_date=timezone.now(),
             field=self.field,
@@ -896,7 +902,10 @@ class TestHarvestDeleteView(BaseAuthenticatedTestCase):
         super().setUp()
         self.field = Field.objects.create(name="Test Field", area=100)
         self.crop = Crop.objects.create(name="Wheat")
-        self.storage = Storage.objects.create(name="Main Storage", capacity=10000)
+        self.storage = Storage.objects.create(
+            name="Main Storage",
+            capacity=10000
+        )
         self.harvest = Harvest.objects.create(
             start_date=timezone.now(),
             field=self.field,
@@ -1028,7 +1037,10 @@ class TestHarvestVehicleUpdateView(BaseAuthenticatedTestCase):
         )
         self.field = Field.objects.create(name="Test Field", area=100)
         self.crop = Crop.objects.create(name="Wheat")
-        self.storage = Storage.objects.create(name="Main Storage", capacity=10000)
+        self.storage = Storage.objects.create(
+            name="Main Storage",
+            capacity=10000
+        )
         self.harvest = Harvest.objects.create(
             start_date=timezone.now(),
             field=self.field,
@@ -1100,7 +1112,10 @@ class TestHarvestVehicleDeleteView(BaseAuthenticatedTestCase):
         )
         self.field = Field.objects.create(name="Test Field", area=100)
         self.crop = Crop.objects.create(name="Wheat")
-        self.storage = Storage.objects.create(name="Main Storage", capacity=10000)
+        self.storage = Storage.objects.create(
+            name="Main Storage",
+            capacity=10000
+        )
         self.harvest = Harvest.objects.create(
             start_date=timezone.now(),
             field=self.field,

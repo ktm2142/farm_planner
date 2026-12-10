@@ -70,7 +70,8 @@ class VehicleForm(forms.ModelForm):
         if vehicle_type == "combine_harvester" and load_capacity is not None:
             self.add_error(
                 "load_capacity",
-                "Only tractor and truck can have load capacity. Delete this value"
+                "Only tractor and truck can have load capacity. "
+                "Delete this value"
             )
         return cleaned_data
 
@@ -135,7 +136,10 @@ class HarvestVehicleForm(forms.ModelForm):
         if vehicle and other_vehicles.filter(
                 vehicle=vehicle
         ).exists():
-            self.add_error("vehicle", "This vehicle is already in this harvest.")
+            self.add_error(
+                "vehicle",
+                "This vehicle is already in this harvest."
+            )
 
         if driver and other_vehicles.filter(
                 driver=driver
@@ -145,14 +149,23 @@ class HarvestVehicleForm(forms.ModelForm):
         if trailer and other_vehicles.filter(
                 trailer=trailer
         ).exists():
-            self.add_error("trailer", "This trailer is already in this harvest.")
+            self.add_error(
+                "trailer",
+                "This trailer is already in this harvest."
+            )
 
         if vehicle:
             if vehicle.vehicle_type == "combine_harvester" and trailer:
-                self.add_error("trailer", "Trailer cannot be attached to combine harvester")
+                self.add_error(
+                    "trailer",
+                    "Trailer cannot be attached to combine harvester"
+                )
 
             if vehicle.vehicle_type in ("tractor", "truck") and not trailer:
-                self.add_error("trailer", "Trucks and tractors must have trailers")
+                self.add_error(
+                    "trailer",
+                    "Trucks and tractors must have trailers"
+                )
 
         return cleaned_data
 

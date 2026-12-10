@@ -7,4 +7,3 @@ User = get_user_model()
 class RegistrationForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = User
-
