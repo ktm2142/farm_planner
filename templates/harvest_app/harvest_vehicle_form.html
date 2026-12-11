@@ -5,7 +5,9 @@
   <div class="card shadow-sm" style="max-width: 560px;">
     <div class="card-body p-4">
       <h2 class="h4 mb-4">
-        {% if harvestvehicle %}Update vehicle on this harvest{% else %}Add vehicle to harvest{% endif %}
+        {# "harvest_vehicle" exists only on update: UpdateView adds the object #}
+        {# to the context under its model name, CreateView has no object #}
+        {% if harvest_vehicle %}Update vehicle on this harvest{% else %}Add vehicle to harvest{% endif %}
       </h2>
 
       <form action="" method="post" novalidate>
@@ -14,10 +16,17 @@
 
         <div class="d-flex flex-wrap gap-2 mt-3">
           <button type="submit" class="btn btn-primary">Save</button>
-          <button type="submit" name="action" value="save_and_add" class="btn btn-outline-primary">
-            Save and add another
-          </button>
-          <a href="{% url 'harvest_app:harvest-detail' form.harvest.pk %}" class="btn btn-outline-secondary">Cancel</a>
+          {% if not harvest_vehicle %}
+            <button type="submit" name="action" value="save_and_add" class="btn btn-outline-primary">
+              Save and add another
+            </button>
+          {% endif %}
+          <a
+              href="{% url 'harvest_app:harvest-detail' form.harvest.pk %}"
+              class="btn btn-outline-secondary"
+          >
+            Cancel
+          </a>
         </div>
       </form>
     </div>

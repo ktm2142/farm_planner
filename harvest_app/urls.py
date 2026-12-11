@@ -129,6 +129,7 @@ urlpatterns = [
         HarvestDeleteView.as_view(),
         name="harvest-delete"
     ),
+    # pk here is the HarvestVehicle id, not the Harvest id
     path(
         "harvests/<int:pk>/add-vehicle/",
         HarvestVehicleCreateView.as_view(),

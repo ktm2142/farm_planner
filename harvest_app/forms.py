@@ -7,6 +7,7 @@ from harvest_app.models import (
 
 
 class SearchForm(forms.Form):
+    # required=False: empty search returns the full list
     search_query = forms.CharField(
         max_length=255,
         required=False,
@@ -65,8 +66,8 @@ class VehicleForm(forms.ModelForm):
 
     def clean(self):
         cleaned_data = super().clean()
-        vehicle_type = self.cleaned_data.get("vehicle_type")
-        load_capacity = self.cleaned_data.get("load_capacity")
+        vehicle_type = cleaned_data.get("vehicle_type")
+        load_capacity = cleaned_data.get("load_capacity")
         if vehicle_type == "combine_harvester" and load_capacity is not None:
             self.add_error(
                 "load_capacity",
@@ -97,11 +98,16 @@ class HarvestForm(forms.ModelForm):
         cleaned_data = super().clean()
         status = cleaned_data.get("status")
         start_date = cleaned_data.get("start_date")
+
+        # Completed harvest can't be created
         if status == "completed":
             self.add_error(
                 "status",
                 "Completed harvest cannot be created."
             )
+
+        # Past-date check applies only on creation (no pk yet),
+        # so existing harvests can still be edited.
         if (not self.instance.pk
                 and start_date is not None
                 and start_date < timezone.now()):
@@ -118,6 +124,7 @@ class HarvestVehicleForm(forms.ModelForm):
         fields = ["vehicle", "driver", "trailer"]
 
     def __init__(self, *args, **kwargs):
+        # The harvest is not a form field, so the view passes it in
         self.harvest = kwargs.pop("harvest")
         super().__init__(*args, **kwargs)
 
@@ -127,6 +134,8 @@ class HarvestVehicleForm(forms.ModelForm):
         driver = cleaned_data.get("driver")
         trailer = cleaned_data.get("trailer")
 
+        # Other assignments of the same harvest. Exclude the current one,
+        # otherwise editing would fail on "already in this harvest".
         other_vehicles = HarvestVehicle.objects.filter(
             harvest=self.harvest
         ).exclude(
@@ -171,6 +180,8 @@ class HarvestVehicleForm(forms.ModelForm):
 
     def save(self, commit=True):
         instance = super().save(commit=False)
+
+        # "harvest" is not in the form fields, so set it manually
         instance.harvest = self.harvest
 
         if commit:

@@ -64,6 +64,7 @@ class Driver(models.Model):
         return f"{self.last_name} {self.phone_number}"
 
     def get_absolute_url(self):
+        # used by Create/UpdateView as redirect after a successful save
         return reverse("harvest_app:driver-detail", kwargs={"pk": self.pk})
 
 
@@ -110,6 +111,7 @@ class Vehicle(models.Model):
         choices=VEHICLE_TYPE_CHOICES
     )
     model = models.CharField(max_length=255)
+    # Optional: combine harvesters don't carry cargo (validated in VehicleForm)
     load_capacity = models.DecimalField(
         max_digits=4,
         decimal_places=2,
@@ -157,6 +159,8 @@ class Harvest(models.Model):
         Crop,
         on_delete=models.PROTECT
     )
+    # M2M through HarvestVehicle: each vehicle in a harvest
+    # also needs a driver and an optional trailer
     vehicles = models.ManyToManyField(
         Vehicle,
         through="HarvestVehicle",
@@ -174,15 +178,19 @@ class Harvest(models.Model):
         return f"{self.status} {self.start_date} {self.field}"
 
     def get_absolute_url(self):
+        # used by Create/UpdateView as redirect after a successful save
         return reverse("harvest_app:harvest-detail", kwargs={"pk": self.pk})
 
 
 class HarvestVehicle(models.Model):
+    """One vehicle + driver (+ trailer) assigned to a harvest."""
     harvest = models.ForeignKey(
         Harvest,
         on_delete=models.CASCADE,
         related_name="assignments"
     )
+    # related_name is used in VehicleDeleteView to check
+    # if the vehicle is already in a harvest
     vehicle = models.ForeignKey(
         Vehicle,
         on_delete=models.PROTECT,
@@ -204,6 +212,11 @@ class HarvestVehicle(models.Model):
 
 
 class HarvestArchive(models.Model):
+    """
+    Snapshot of a finished harvest. Names are stored as plain text
+    and vehicles as JSON, so the archive doesn't depend on
+    objects that may be deleted later.
+    """
     start_date = models.DateTimeField()
     field_name = models.CharField(max_length=255)
     crop_name = models.CharField(max_length=255)
@@ -227,5 +240,6 @@ class HarvestArchive(models.Model):
                 f"{self.end_date} on {self.field_name}")
 
     def get_absolute_url(self):
+        # used by Create/UpdateView as redirect after a successful save
         return reverse("harvest_app:harvest-archive-detail",
                        kwargs={"pk": self.pk})

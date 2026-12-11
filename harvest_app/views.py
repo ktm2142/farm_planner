@@ -35,8 +35,12 @@ class FieldListView(LoginRequiredMixin, ListView):
     model = Field
     paginate_by = 5
 
+    # search_form is saved on self so get_context_data can reuse it
     def get_queryset(self):
         queryset = super().get_queryset()
+        # SearchForm is always bound and valid, even without GET params
+        # (required=False), so an empty search returns all records
+        # and select_related always applies.
         self.search_form = SearchForm(self.request.GET)
         if self.search_form.is_valid():
             return queryset.filter(
@@ -275,6 +279,7 @@ class VehicleDeleteView(LoginRequiredMixin, DeleteView):
     success_url = reverse_lazy("harvest_app:vehicle-list")
 
     def form_valid(self, form):
+        # Block deletion if the vehicle is assigned to any harvest
         self.object = self.get_object()
         if self.object.harvest_vehicles.exists():
             messages.error(self.request, "Vehicle is in harvest. "
@@ -341,6 +346,7 @@ class HarvestDeleteView(LoginRequiredMixin, DeleteView):
 class HarvestVehicleCreateView(LoginRequiredMixin, CreateView):
     model = HarvestVehicle
     form_class = HarvestVehicleForm
+    context_object_name = "harvest_vehicle"
     template_name = "harvest_app/harvest_vehicle_form.html"
 
     def get_form_kwargs(self):
@@ -350,7 +356,8 @@ class HarvestVehicleCreateView(LoginRequiredMixin, CreateView):
         )
         return kwargs
 
-    # this method is for adding one or more vehicles to harvest
+    # "save_and_add" button keeps the user on the page
+    # to add several vehicles in a row
     def form_valid(self, form):
         form.save()
         action = self.request.POST.get("action")
@@ -368,6 +375,7 @@ class HarvestVehicleCreateView(LoginRequiredMixin, CreateView):
 class HarvestVehicleUpdateView(LoginRequiredMixin, UpdateView):
     model = HarvestVehicle
     form_class = HarvestVehicleForm
+    context_object_name = "harvest_vehicle"
     template_name = "harvest_app/harvest_vehicle_form.html"
 
     def get_form_kwargs(self):
@@ -453,6 +461,11 @@ class HarvestArchiveCreateView(LoginRequiredMixin, CreateView):
         return context
 
     def form_valid(self, form):
+        """
+        Archive a harvest: copy its data into HarvestArchive as plain
+        values / JSON, then delete the harvest. Snapshot is used so the
+        archive stays intact even if field, crop or vehicles are deleted later.
+        """
         harvest = self.harvest
         vehicles_list = []
 
@@ -482,6 +495,7 @@ class HarvestArchiveCreateView(LoginRequiredMixin, CreateView):
         form.instance.crop_name = harvest.crop.name
         form.instance.storage_name = harvest.storage.name
         form.instance.vehicles_info = vehicles_list
+        # Atomic: don't lose the harvest if archive creation fails
         with transaction.atomic():
             response = super().form_valid(form)
             harvest.delete()
