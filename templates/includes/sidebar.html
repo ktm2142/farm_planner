@@ -20,7 +20,6 @@
     {% endif %}
   </div>
 
-  {% with name=request.resolver_match.url_name %}
     <ul class="nav nav-pills flex-column gap-1">
       <li class="nav-item">
         <a href="{% url 'harvest_app:index' %}"
@@ -77,5 +76,4 @@
         </a>
       </li>
     </ul>
-  {% endwith %}
 </div>
