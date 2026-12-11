@@ -26,6 +26,36 @@ class BaseAuthenticatedTestCase(TestCase):
         super().setUp()
 
 
+class TestIndexView(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username="test_user",
+            password="1234567"
+        )
+        self.url = reverse("harvest_app:index")
+        self.field = Field.objects.create(name="Test Field", area="100.50")
+        self.crop = Crop.objects.create(name="Wheat")
+        self.storage = Storage.objects.create(name="Storage", capacity=4000)
+        self.harvest = Harvest.objects.create(
+            status="scheduled",
+            start_date="2027-07-20",
+            field=self.field,
+            crop=self.crop,
+            storage=self.storage
+        )
+
+    def test_index_response_not_authenticated(self):
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "harvest_app/index.html")
+
+    def test_index_response_authenticated(self):
+        self.client.force_login(self.user)
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "harvest_app/index.html")
+
+
 class TestFieldListView(BaseAuthenticatedTestCase):
     def test_field_list_response(self):
         self.client.force_login(self.user)

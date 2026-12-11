@@ -1,10 +1,11 @@
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Q, Sum
 from django.http.response import HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
+from django.utils import timezone
 from django.views.generic import ListView
 from django.views.generic.detail import DetailView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
@@ -25,7 +26,23 @@ def index(request):
     request.session["num_visits"] = num_visits + 1
 
     context = {
-        "num_visits": num_visits + 1
+        "num_visits": num_visits + 1,
+        "num_fields": Field.objects.count(),
+        "num_crops": Crop.objects.count(),
+        "num_storages": Storage.objects.count(),
+        "num_drivers": Driver.objects.count(),
+        "num_vehicles": Vehicle.objects.count(),
+        "num_trailers": Trailer.objects.count(),
+        "total_area": Field.objects.aggregate(
+            total=Sum("area")
+        )["total"] or 0,
+        "active_harvests": Harvest.objects.filter(
+            status="in_progress"
+        ).count(),
+        "upcoming_harvests": Harvest.objects.filter(
+            status="scheduled",
+            start_date__gte=timezone.now()
+        ).select_related("field", "crop").order_by("start_date")[:5],
     }
 
     return render(request, "harvest_app/index.html", context=context)

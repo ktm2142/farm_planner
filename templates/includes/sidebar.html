@@ -1,71 +1,81 @@
 <div class="d-flex flex-column h-100">
-    <h5 class="mb-3 px-2 fw-bold text-secondary">Farm Planner</h5>
+  <a href="{% url 'harvest_app:index' %}" class="text-decoration-none">
+    <h5 class="mb-3 px-2 fw-bold text-success">🌾 Farm Planner</h5>
+  </a>
 
-    <div class="mb-3 px-2 pb-3 border-bottom">
-        {% if user.is_authenticated %}
-            <div class="small text-muted mb-2">
-                User: <strong class="text-dark">{{ user.get_username }}</strong>
-            </div>
-            <form action="{% url 'logout' %}" method="post">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-outline-secondary btn-sm w-100">Logout</button>
-            </form>
-        {% else %}
-            <div class="d-grid gap-2">
-                <a href="{% url 'login' %}" class="btn btn-primary btn-sm">Login</a>
-                <a href="{% url 'registration' %}" class="btn btn-outline-secondary btn-sm">Registration</a>
-            </div>
-        {% endif %}
-    </div>
+  <div class="mb-3 px-2 pb-3 border-bottom">
+    {% if user.is_authenticated %}
+      <div class="small text-muted mb-2">
+        User: <strong class="text-dark">{{ user.get_username }}</strong>
+      </div>
+      <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-secondary btn-sm w-100">Logout</button>
+      </form>
+    {% else %}
+      <div class="d-grid gap-2">
+        <a href="{% url 'login' %}" class="btn btn-primary btn-sm">Login</a>
+        <a href="{% url 'registration' %}" class="btn btn-outline-secondary btn-sm">Registration</a>
+      </div>
+    {% endif %}
+  </div>
 
+  {% with name=request.resolver_match.url_name %}
     <ul class="nav nav-pills flex-column gap-1">
-        <li class="nav-item">
-            <a href="{% url 'harvest_app:harvest-list' %}"
-               class="nav-link {% if request.resolver_match.url_name == 'harvest-list' %}active{% else %}text-dark{% endif %}">
-                Current harvests
-            </a>
-        </li>
-        <li class="nav-item">
-            <a href="{% url 'harvest_app:driver-list' %}"
-               class="nav-link {% if request.resolver_match.url_name == 'driver-list' %}active{% else %}text-dark{% endif %}">
-                Drivers
-            </a>
-        </li>
-        <li class="nav-item">
-            <a href="{% url 'harvest_app:vehicle-list' %}"
-               class="nav-link {% if request.resolver_match.url_name == 'vehicle-list' %}active{% else %}text-dark{% endif %}">
-                Vehicles
-            </a>
-        </li>
-        <li class="nav-item">
-            <a href="{% url 'harvest_app:trailer-list' %}"
-               class="nav-link {% if request.resolver_match.url_name == 'trailer-list' %}active{% else %}text-dark{% endif %}">
-                Trailers
-            </a>
-        </li>
-        <li class="nav-item">
-            <a href="{% url 'harvest_app:field-list' %}"
-               class="nav-link {% if request.resolver_match.url_name == 'field-list' %}active{% else %}text-dark{% endif %}">
-                Fields
-            </a>
-        </li>
-        <li class="nav-item">
-            <a href="{% url 'harvest_app:storage-list' %}"
-               class="nav-link {% if request.resolver_match.url_name == 'storage-list' %}active{% else %}text-dark{% endif %}">
-                Storages
-            </a>
-        </li>
-        <li class="nav-item">
-            <a href="{% url 'harvest_app:crop-list' %}"
-               class="nav-link {% if request.resolver_match.url_name == 'crop-list' %}active{% else %}text-dark{% endif %}">
-                Crops
-            </a>
-        </li>
-        <li class="nav-item mt-2 pt-2 border-top">
-            <a href="{% url 'harvest_app:harvest-archive-list' %}"
-               class="nav-link {% if request.resolver_match.url_name == 'harvest-archive-list' %}active{% else %}text-secondary{% endif %}">
-                Harvest history
-            </a>
-        </li>
+      <li class="nav-item">
+        <a href="{% url 'harvest_app:index' %}"
+           class="nav-link {% if name == 'index' %}active{% else %}text-dark{% endif %}">
+          Home
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{% url 'harvest_app:harvest-list' %}"
+           class="nav-link {% if 'harvest-' in name and 'archive' not in name or name == 'add-to-archive' %}active{% else %}text-dark{% endif %}">
+          Current harvests
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{% url 'harvest_app:driver-list' %}"
+           class="nav-link {% if 'driver-' in name %}active{% else %}text-dark{% endif %}">
+          Drivers
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{% url 'harvest_app:vehicle-list' %}"
+           class="nav-link {% if 'vehicle-' in name %}active{% else %}text-dark{% endif %}">
+          Vehicles
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{% url 'harvest_app:trailer-list' %}"
+           class="nav-link {% if 'trailer-' in name %}active{% else %}text-dark{% endif %}">
+          Trailers
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{% url 'harvest_app:field-list' %}"
+           class="nav-link {% if 'field-' in name %}active{% else %}text-dark{% endif %}">
+          Fields
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{% url 'harvest_app:storage-list' %}"
+           class="nav-link {% if 'storage-' in name %}active{% else %}text-dark{% endif %}">
+          Storages
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{% url 'harvest_app:crop-list' %}"
+           class="nav-link {% if 'crop-' in name %}active{% else %}text-dark{% endif %}">
+          Crops
+        </a>
+      </li>
+      <li class="nav-item mt-2 pt-2 border-top">
+        <a href="{% url 'harvest_app:harvest-archive-list' %}"
+           class="nav-link {% if 'harvest-archive' in name %}active{% else %}text-secondary{% endif %}">
+          Harvest history
+        </a>
+      </li>
     </ul>
+  {% endwith %}
 </div>
