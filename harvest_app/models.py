@@ -79,7 +79,7 @@ class Trailer(models.Model):
         max_length=50,
         choices=TRAILER_TYPE_CHOICES
     )
-    capacity = models.IntegerField(
+    capacity = models.DecimalField(
         validators=[
             MinValueValidator(
                 1,
