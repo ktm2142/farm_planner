@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load crispy_forms_filters %}
+
+{% block content %}
+  <div class="card shadow-sm" style="max-width: 560px;">
+    <div class="card-body p-4">
+      <h2 class="h4 mb-4">
+        {% if harvest %}Update harvest{% else %}Create harvest{% endif %}
+      </h2>
+
+      <form action="" method="post" novalidate>
+        {% csrf_token %}
+        {{ form|crispy }}
+
+        <div class="d-flex gap-2 mt-3">
+          <button type="submit" class="btn btn-primary">Save</button>
+          {% if harvest %}
+            <a href="{% url 'harvest_app:harvest-detail' harvest.pk %}" class="btn btn-outline-secondary">Cancel</a>
+          {% else %}
+            <a href="{% url 'harvest_app:harvest-list' %}" class="btn btn-outline-secondary">Cancel</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

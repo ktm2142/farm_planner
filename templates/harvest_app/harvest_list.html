@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load crispy_forms_filters %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Current harvests</h2>
+    <a href="{% url 'harvest_app:harvest-create' %}" class="btn btn-primary">+ Create harvest</a>
+  </div>
+
+  <form action="" method="get" class="row g-2 align-items-center mb-4">
+    <div class="col-auto flex-grow-1" style="max-width: 360px;">
+      {{ search_form|crispy }}
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-outline-primary">Search</button>
+    </div>
+  </form>
+
+  {% if harvest_list %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+          <th>Starting date</th>
+          <th>Status</th>
+          <th>Field</th>
+          <th class="text-end">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for harvest in harvest_list %}
+          <tr>
+            <td class="fw-medium">{{ harvest.start_date }}</td>
+            <td><span class="badge bg-secondary">{{ harvest.get_status_display }}</span></td>
+            <td>{{ harvest.field }}</td>
+            <td class="text-end">
+              <a href="{% url 'harvest_app:harvest-detail' harvest.pk %}"
+                 class="btn btn-sm btn-outline-primary">Details</a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-muted">No harvests found.</p>
+  {% endif %}
+{% endblock %}

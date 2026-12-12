@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load crispy_forms_filters %}
+
+{% block content %}
+  <div class="card shadow-sm mb-4" style="max-width: 600px;">
+    <div class="card-body p-4">
+      <h2 class="h4 mb-3">Complete Harvest on <strong>{{ harvest.field }}</strong></h2>
+
+      <dl class="row mb-4 small">
+        <dt class="col-sm-3 text-muted">Crop</dt>
+        <dd class="col-sm-9">{{ harvest.crop }}</dd>
+
+        <dt class="col-sm-3 text-muted">Status</dt>
+        <dd class="col-sm-9">{{ harvest.get_status_display }}</dd>
+
+        <dt class="col-sm-3 text-muted mb-0">Storage</dt>
+        <dd class="col-sm-9 mb-0">{{ harvest.storage }}</dd>
+      </dl>
+
+      <form action="" method="post" novalidate>
+        {% csrf_token %}
+        {{ form|crispy }}
+
+        <div class="d-flex gap-2 mt-3">
+          <button type="submit" class="btn btn-success">Complete harvest</button>
+          <a href="{% url 'harvest_app:harvest-detail' harvest.pk %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div style="max-width: 600px;">
+    <h5 class="mb-3">Vehicles</h5>
+    {% if harvest.assignments.all %}
+      <ul class="list-group">
+        {% for assignment in harvest.assignments.all %}
+          <li class="list-group-item">
+            {{ assignment.vehicle }} — {{ assignment.driver.last_name }}
+            {% if assignment.trailer %}
+              <span class="text-muted">({{ assignment.trailer }})</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted">No vehicles</p>
+    {% endif %}
+  </div>
+{% endblock %}

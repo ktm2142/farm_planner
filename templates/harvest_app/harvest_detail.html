@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="mb-1">{{ harvest.field }} — {{ harvest.crop }}</h2>
+      <span class="badge bg-secondary">{{ harvest.get_status_display }}</span>
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4" style="max-width: 600px;">
+    <div class="card-body">
+      <dl class="row mb-0">
+        <dt class="col-sm-4 text-muted">Field</dt>
+        <dd class="col-sm-8">{{ harvest.field.name }}</dd>
+
+        <dt class="col-sm-4 text-muted">Crop</dt>
+        <dd class="col-sm-8">{{ harvest.crop.name }}</dd>
+
+        <dt class="col-sm-4 text-muted mb-0">Storage</dt>
+        <dd class="col-sm-8 mb-0">{{ harvest.storage }}</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Vehicles</h4>
+    <a href="{% url 'harvest_app:harvest-add-vehicle' harvest.pk %}" class="btn btn-sm btn-primary">+ Add vehicle</a>
+  </div>
+
+  {% if harvest.assignments.all %}
+    <div class="table-responsive mb-4">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+          <th>Vehicle</th>
+          <th>Driver</th>
+          <th>Trailer</th>
+          <th class="text-end">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for assignment in harvest.assignments.all %}
+          <tr>
+            <td class="fw-medium">
+              {{ assignment.vehicle.get_vehicle_type_display }}
+              ({{ assignment.vehicle.license_plate }})
+            </td>
+            <td>{{ assignment.driver.first_name|slice:":1" }}. {{ assignment.driver.last_name }}</td>
+            <td>
+              {% if assignment.trailer %}
+                {{ assignment.trailer.get_trailer_type_display }}
+                ({{ assignment.trailer.license_plate }})
+              {% else %}
+                <span class="text-muted">—</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <a href="{% url 'harvest_app:harvest-update-vehicle' assignment.pk %}"
+                 class="btn btn-sm btn-outline-secondary">Change</a>
+              <a href="{% url 'harvest_app:harvest-delete-vehicle' assignment.pk %}"
+                 class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-muted mb-4">No vehicles yet.</p>
+  {% endif %}
+
+  <div class="d-flex flex-wrap gap-2 pt-3 border-top">
+    <a href="{% url 'harvest_app:add-to-archive' harvest.pk %}" class="btn btn-success">Complete harvest</a>
+    <a href="{% url 'harvest_app:harvest-update' harvest.pk %}" class="btn btn-outline-primary">Update harvest</a>
+    <a href="{% url 'harvest_app:harvest-delete' harvest.pk %}" class="btn btn-outline-danger">Delete harvest</a>
+    <a href="{% url 'harvest_app:harvest-list' %}" class="btn btn-outline-secondary">Back</a>
+  </div>
+{% endblock %}

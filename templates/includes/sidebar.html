@@ -1,0 +1,52 @@
+<div class="d-flex flex-column h-100">
+    <a href="{% url 'harvest_app:index' %}" class="text-decoration-none">
+        <h5 class="mb-3 px-2 fw-bold text-success">🌾 Farm Planner</h5>
+    </a>
+
+    <div class="mb-3 px-2 pb-3 border-bottom">
+        {% if user.is_authenticated %}
+            <div class="small text-muted mb-2">
+                User: <strong class="text-dark">{{ user.get_username }}</strong>
+            </div>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-secondary btn-sm w-100">Logout</button>
+            </form>
+        {% else %}
+            <div class="d-grid gap-2">
+                <a href="{% url 'login' %}" class="btn btn-primary btn-sm">Login</a>
+                <a href="{% url 'registration' %}" class="btn btn-outline-secondary btn-sm">Registration</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <ul class="nav nav-pills flex-column gap-1">
+        <li class="nav-item">
+            <a href="{% url 'harvest_app:index' %}" class="nav-link text-dark">Home</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'harvest_app:harvest-list' %}" class="nav-link text-dark">Current harvests</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'harvest_app:driver-list' %}" class="nav-link text-dark">Drivers</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'harvest_app:vehicle-list' %}" class="nav-link text-dark">Vehicles</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'harvest_app:trailer-list' %}" class="nav-link text-dark">Trailers</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'harvest_app:field-list' %}" class="nav-link text-dark">Fields</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'harvest_app:storage-list' %}" class="nav-link text-dark">Storages</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'harvest_app:crop-list' %}" class="nav-link text-dark">Crops</a>
+        </li>
+        <li class="nav-item mt-2 pt-2 border-top">
+            <a href="{% url 'harvest_app:harvest-archive-list' %}" class="nav-link text-secondary">Harvest history</a>
+        </li>
+    </ul>
+</div>

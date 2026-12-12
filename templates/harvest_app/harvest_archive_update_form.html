@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load crispy_forms_filters %}
+
+{% block content %}
+  <div class="card shadow-sm" style="max-width: 560px;">
+    <div class="card-body p-4">
+      <h2 class="h5 mb-4">
+        Updating tons on harvest
+        <span class="text-muted fw-normal">
+          (from {{ harvest_archive.start_date.date }} to {{ harvest_archive.end_date.date }})
+        </span>
+      </h2>
+
+      <form action="" method="post" novalidate>
+        {% csrf_token %}
+        {{ form|crispy }}
+
+        <div class="d-flex gap-2 mt-3">
+          <button type="submit" class="btn btn-primary">Update tons</button>
+          <a href="{% url 'harvest_app:harvest-archive-detail' harvest_archive.pk %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

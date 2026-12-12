@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load crispy_forms_filters %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Crops</h2>
+    <a href="{% url 'harvest_app:crop-create' %}" class="btn btn-primary">+ Add crop</a>
+  </div>
+
+  <form action="" method="get" class="row g-2 align-items-center mb-4">
+    <div class="col-auto flex-grow-1" style="max-width: 360px;">
+      {{ search_form|crispy }}
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-outline-primary">Search</button>
+    </div>
+  </form>
+
+  {% if crop_list %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+          <th>Name</th>
+          <th class="text-end">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for crop in crop_list %}
+          <tr>
+            <td class="fw-medium">{{ crop.name }}</td>
+            <td class="text-end">
+              <a href="{% url 'harvest_app:crop-update' crop.pk %}" class="btn btn-sm btn-outline-secondary">Update</a>
+              <a href="{% url 'harvest_app:crop-delete' crop.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-muted">No crops found.</p>
+  {% endif %}
+{% endblock %}

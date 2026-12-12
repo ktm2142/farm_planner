@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="h2 mb-4">Farmer's Planner</h1>
+
+  {% if user.is_authenticated %}
+    <div class="row mb-4">
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 text-center shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title text-muted">Fields</h5>
+            <p class="display-5 fw-semibold text-success mb-0">{{ num_fields }}</p>
+            <small class="text-muted">{{ total_area }} ha total</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 text-center shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title text-muted">Vehicles</h5>
+            <p class="display-5 fw-semibold text-primary mb-0">{{ num_vehicles }}</p>
+            <small class="text-muted">{{ num_trailers }} trailers</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 text-center shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title text-muted">Active harvests</h5>
+            <p class="display-5 fw-semibold text-warning mb-0">{{ active_harvests }}</p>
+            <small class="text-muted">in progress now</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h4 mb-3">Upcoming harvests</h2>
+    {% if upcoming_harvests %}
+      <div class="table-responsive mb-4">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+          <tr>
+            <th>Starting date</th>
+            <th>Crop</th>
+            <th>Field</th>
+            <th class="text-end">Actions</th>
+          </tr>
+          </thead>
+          <tbody>
+          {% for harvest in upcoming_harvests %}
+            <tr>
+              <td class="fw-medium">{{ harvest.start_date|date:"d.m.Y H:i" }}</td>
+              <td>{{ harvest.crop.name }}</td>
+              <td>{{ harvest.field.name }}</td>
+              <td class="text-end">
+                <a href="{% url 'harvest_app:harvest-detail' harvest.pk %}"
+                   class="btn btn-sm btn-outline-primary">Details</a>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted">No upcoming harvests.</p>
+    {% endif %}
+  {% endif %}
+
+  <p class="text-muted small">
+    You have visited this page {{ num_visits }} time{{ num_visits|pluralize }}.
+  </p>
+{% endblock %}
