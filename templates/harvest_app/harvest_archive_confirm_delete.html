@@ -16,7 +16,7 @@
       <form action="" method="post" class="d-flex gap-2">
         {% csrf_token %}
         <button type="submit" class="btn btn-danger">Yes, delete</button>
-        <a href="{% url 'harvest_app:crop-list' %}" class="btn btn-outline-secondary">Cancel</a>
+        <a href="{% url 'harvest_app:harvest-archive-detail' harvest_archive.pk %}" class="btn btn-outline-secondary">Cancel</a>
       </form>
     </div>
   </div>
