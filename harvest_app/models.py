@@ -80,6 +80,8 @@ class Trailer(models.Model):
         choices=TRAILER_TYPE_CHOICES
     )
     capacity = models.DecimalField(
+        max_digits=4,
+        decimal_places=2,
         validators=[
             MinValueValidator(
                 1,
